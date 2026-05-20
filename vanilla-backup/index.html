@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Everlasting Invitations - Design, Upload & Print</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-light">
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i data-lucide="sparkles" class="brand-icon"></i>
+        <span>Everlasting</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-view="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#invitation" class="nav-item" data-view="invitation">
+          <i data-lucide="palette"></i>
+          <span>Invitation Canvas</span>
+        </a>
+        <a href="#media" class="nav-item" data-view="media">
+          <i data-lucide="video"></i>
+          <span>Media Studio</span>
+        </a>
+        <a href="#guests" class="nav-item" data-view="guests">
+          <i data-lucide="users"></i>
+          <span>Guest Hub</span>
+        </a>
+        <a href="#checkout" class="nav-item" data-view="checkout">
+          <i data-lucide="shopping-cart"></i>
+          <span>Order & Print</span>
+        </a>
+        <a href="#portal" class="nav-item guest-portal-link" data-view="portal">
+          <i data-lucide="qr-code"></i>
+          <span>Live Guest Portal</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="btn btn-icon-only" title="Toggle Theme">
+          <i data-lucide="moon"></i>
+        </button>
+        <div class="profile-info">
+          <div class="avatar">S</div>
+          <div class="profile-details">
+            <span class="profile-name">Sarah & James</span>
+            <span class="profile-role">Oct 24, 2026</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-title">Project Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="project-badge">
+            <span class="badge-dot dot-yellow"></span>
+            <span class="badge-text" id="project-status-text">Drafting Invitation</span>
+          </div>
+          <button id="quick-preview-btn" class="btn btn-secondary">
+            <i data-lucide="eye"></i>
+            <span>Preview Card</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Panels -->
+      <div class="view-viewport">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="dashboard-view" class="view-panel active">
+          <div class="grid-container">
+            <div class="card card-hero span-8">
+              <div class="hero-content">
+                <h2>Welcome to Your Design Studio, Sarah &amp; James!</h2>
+                <p>Let's create something unforgettable. Design your high-quality physical invitation card, upload pictures/videos to generate your personalized love story video, link them with a custom QR code, and we'll ship them straight to your guests.</p>
+                <div class="hero-actions">
+                  <button class="btn btn-primary start-designing-btn">
+                    <i data-lucide="paint-brush"></i>
+                    <span>Start Designing</span>
+                  </button>
+                  <button class="btn btn-secondary upload-media-btn">
+                    <i data-lucide="upload"></i>
+                    <span>Upload Media</span>
+                  </button>
+                </div>
+              </div>
+              <div class="hero-graphics">
+                <!-- Decorative elements will be styled in CSS -->
+                <div class="floating-card-mock">
+                  <div class="card-mock-front">
+                    <div class="gold-border"></div>
+                    <span class="script-text">Sarah & James</span>
+                    <span class="small-text">SAVE THE DATE</span>
+                    <div class="mock-qr"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card span-4 checklist-card">
+              <h3>Getting Started Checklist</h3>
+              <div class="checklist">
+                <div class="checklist-item done" id="check-invite">
+                  <span class="check-icon"><i data-lucide="check"></i></span>
+                  <div class="check-details">
+                    <h4>Design Invitation</h4>
+                    <p>Select template and customize text</p>
+                  </div>
+                </div>
+                <div class="checklist-item" id="check-media">
+                  <span class="check-icon"><i data-lucide="circle"></i></span>
+                  <div class="check-details">
+                    <h4>Upload Photos &amp; Videos</h4>
+                    <p>Add at least 3 photos for the slideshow</p>
+                  </div>
+                </div>
+                <div class="checklist-item" id="check-guests">
+                  <span class="check-icon"><i data-lucide="circle"></i></span>
+                  <div class="check-details">
+                    <h4>Add Guest List</h4>
+                    <p>Import guests for direct envelope printing</p>
+                  </div>
+                </div>
+                <div class="checklist-item" id="check-checkout">
+                  <span class="check-icon"><i data-lucide="circle"></i></span>
+                  <div class="check-details">
+                    <h4>Submit Order</h4>
+                    <p>Verify designs &amp; print quality</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress & Stats Cards -->
+            <div class="card span-4 stat-card">
+              <div class="stat-icon-wrapper red-glow">
+                <i data-lucide="palette" class="icon-red"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Card Design</span>
+                <span class="stat-value" id="stat-design-name">Royal Gold Template</span>
+                <span class="stat-subtext">Click to edit canvas</span>
+              </div>
+            </div>
+
+            <div class="card span-4 stat-card">
+              <div class="stat-icon-wrapper purple-glow">
+                <i data-lucide="video" class="icon-purple"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Love Story Video</span>
+                <span class="stat-value" id="stat-media-count">0 Media Items</span>
+                <span class="stat-subtext" id="stat-video-status">Video Draft Empty</span>
+              </div>
+            </div>
+
+            <div class="card span-4 stat-card">
+              <div class="stat-icon-wrapper blue-glow">
+                <i data-lucide="users" class="icon-blue"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Guest List</span>
+                <span class="stat-value" id="stat-guest-count">0 Guests</span>
+                <span class="stat-subtext" id="stat-rsvps">0 RSVPs Confirmed</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. INVITATION CANVAS VIEW -->
+        <section id="invitation-view" class="view-panel">
+          <div class="editor-layout">
+            <!-- Controls Panel -->
+            <div class="editor-controls">
+              <div class="control-section">
+                <h3>1. Select a Template</h3>
+                <div class="template-selector-grid">
+                  <div class="template-option active" data-template="royal-gold">
+                    <div class="template-preview gold-preview"></div>
+                    <span>Royal Gold</span>
+                  </div>
+                  <div class="template-option" data-template="sage-meadow">
+                    <div class="template-preview sage-preview"></div>
+                    <span>Sage Meadow</span>
+                  </div>
+                  <div class="template-option" data-template="midnight-star">
+                    <div class="template-preview midnight-preview"></div>
+                    <span>Midnight Star</span>
+                  </div>
+                  <div class="template-option" data-template="rustic-lace">
+                    <div class="template-preview rustic-preview"></div>
+                    <span>Rustic Lace</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3>2. Customize Details</h3>
+                <div class="form-group">
+                  <label for="invite-partner-1">Partner 1</label>
+                  <input type="text" id="invite-partner-1" class="form-input" value="Sarah Jenkins">
+                </div>
+                <div class="form-group">
+                  <label for="invite-partner-2">Partner 2</label>
+                  <input type="text" id="invite-partner-2" class="form-input" value="James Miller">
+                </div>
+                <div class="form-group">
+                  <label for="invite-date">Wedding Date</label>
+                  <input type="date" id="invite-date" class="form-input" value="2026-10-24">
+                </div>
+                <div class="form-group">
+                  <label for="invite-time">Wedding Time</label>
+                  <input type="text" id="invite-time" class="form-input" value="4:00 PM">
+                </div>
+                <div class="form-group">
+                  <label for="invite-venue">Venue Name</label>
+                  <input type="text" id="invite-venue" class="form-input" value="The Grand Conservatory">
+                </div>
+                <div class="form-group">
+                  <label for="invite-location">Location</label>
+                  <input type="text" id="invite-location" class="form-input" value="Portland, Oregon">
+                </div>
+                <div class="form-group">
+                  <label for="invite-custom-msg">Invitation Headline</label>
+                  <input type="text" id="invite-custom-msg" class="form-input" value="Together with their families, invite you to celebrate their wedding">
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3>3. QR Code Settings</h3>
+                <div class="form-group checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="show-qr" checked>
+                    <span>Show Love Story QR Code</span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label for="qr-position">QR Code Placement</label>
+                  <select id="qr-position" class="form-input">
+                    <option value="bottom-center">Front: Bottom Center</option>
+                    <option value="bottom-right">Front: Bottom Right</option>
+                    <option value="back-center">Back: Center</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preview Card Panel -->
+            <div class="editor-preview-container">
+              <div class="preview-header">
+                <h3>Live Invitation Preview</h3>
+                <div class="preview-actions">
+                  <button id="flip-card-btn" class="btn btn-secondary">
+                    <i data-lucide="refresh-cw"></i>
+                    <span>Flip to Back</span>
+                  </button>
+                </div>
+              </div>
+              <div class="card-viewer">
+                <!-- Realistic 3D card element -->
+                <div class="invitation-card-3d" id="card-3d">
+                  
+                  <!-- CARD FRONT -->
+                  <div class="card-side card-front" id="card-front-content">
+                    <div class="template-border"></div>
+                    <div class="card-content-wrap">
+                      <p class="card-header-msg" id="preview-headline">Together with their families, invite you to celebrate their wedding</p>
+                      <h2 class="card-names" id="preview-names">Sarah & James</h2>
+                      <div class="card-separator"></div>
+                      <p class="card-date" id="preview-date-time">Saturday, October 24, 2026<br>at 4:00 PM</p>
+                      <p class="card-venue" id="preview-venue-loc">The Grand Conservatory<br>Portland, Oregon</p>
+                      
+                      <!-- Front QR Container -->
+                      <div class="card-qr-container" id="front-qr-container">
+                        <div class="qr-box">
+                          <div id="front-qrcode" class="qrcode-render"></div>
+                        </div>
+                        <span class="qr-instruction">Scan to watch their love story &amp; RSVP</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- CARD BACK -->
+                  <div class="card-side card-back" id="card-back-content">
+                    <div class="template-border"></div>
+                    <div class="card-content-wrap back-wrap">
+                      <h3 class="back-title">Information &amp; Details</h3>
+                      <div class="detail-row">
+                        <i data-lucide="clock"></i>
+                        <span>Reception to follow immediately after ceremony</span>
+                      </div>
+                      <div class="detail-row">
+                        <i data-lucide="hotel"></i>
+                        <span>Accommodations: Hotel Monaco, blocks booked under "Jenkins-Miller"</span>
+                      </div>
+                      <div class="detail-row">
+                        <i data-lucide="gift"></i>
+                        <span>Registry: Target &amp; Crate &amp; Barrel</span>
+                      </div>
+                      
+                      <!-- Back QR Container -->
+                      <div class="card-qr-container hide" id="back-qr-container">
+                        <div class="qr-box">
+                          <div id="back-qrcode" class="qrcode-render"></div>
+                        </div>
+                        <span class="qr-instruction">Scan to watch their love story &amp; RSVP</span>
+                      </div>
+
+                      <div class="back-footer">
+                        <p>Kindly RSVP by September 1, 2026</p>
+                        <p class="rsvp-url">www.everlasting.love/sarah-and-james</p>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="preview-tips">
+                <i data-lucide="info" class="text-gold"></i>
+                <p>The QR code is automatically linked to your Digital Love Story Video and RSVP portal. Try scanning it with your phone!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. MEDIA STUDIO (VIDEO GENERATOR) -->
+        <section id="media-view" class="view-panel">
+          <div class="media-layout">
+            <!-- Media Uploader Panel -->
+            <div class="media-uploader-panel">
+              <div class="panel-section">
+                <h3>1. Upload Media</h3>
+                <p class="panel-description">Upload photos and short clips of your moments together. They will be compiled into a premium animated love story slideshow set to music, which guests unlock by scanning the QR code.</p>
+                
+                <div class="drop-zone" id="media-drop-zone">
+                  <i data-lucide="cloud-lightning" class="drop-icon"></i>
+                  <h4>Drag &amp; Drop Images / Videos</h4>
+                  <p>or click to browse local files (PNG, JPG, MP4)</p>
+                  <input type="file" id="media-file-input" multiple accept="image/*,video/*" style="display: none;">
+                </div>
+                
+                <!-- Quick Demo Media Loader -->
+                <div class="demo-media-bar">
+                  <span>💡 Don't have photos ready?</span>
+                  <button id="load-demo-media-btn" class="btn btn-secondary btn-sm">Load Demo Media</button>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h3>2. Arrange Slideshow Order</h3>
+                <div class="media-grid" id="media-grid-container">
+                  <div class="empty-media-msg">No media uploaded yet. Drag files or load demo media above!</div>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h3>3. Music Track Selector</h3>
+                <div class="form-group">
+                  <label for="music-track-select">Choose Background Music</label>
+                  <select id="music-track-select" class="form-input">
+                    <option value="romantic-piano">Piano Reverie (Elegant &amp; Classic)</option>
+                    <option value="acoustic-guitar">Acoustic Sunsets (Warm &amp; Intimate)</option>
+                    <option value="cinematic-strings">Enchanted Symphony (Grand &amp; Cinematic)</option>
+                    <option value="upbeat-indie">Sweet Beginnings (Modern &amp; Cheerful)</option>
+                  </select>
+                </div>
+                <!-- Simple Audio Player Mock -->
+                <div class="audio-preview-player">
+                  <button id="play-audio-preview" class="btn btn-icon-only btn-secondary" title="Play Music Preview">
+                    <i data-lucide="play"></i>
+                  </button>
+                  <div class="audio-progress-bar">
+                    <div class="audio-progress-fill" style="width: 0%"></div>
+                  </div>
+                  <span class="audio-time">0:00</span>
+                </div>
+                <!-- Audio elements for actual playback (using standard license-free web sounds) -->
+                <audio id="bg-audio-player" loop></audio>
+              </div>
+            </div>
+
+            <!-- Video Player Preview -->
+            <div class="video-preview-panel">
+              <div class="panel-header">
+                <h3>Interactive Love Story Video Player</h3>
+                <div class="video-badges">
+                  <span class="badge" id="video-length-badge">0:00 Duration</span>
+                </div>
+              </div>
+              
+              <div class="video-canvas-container">
+                <!-- Our HTML5 Video Slide Canvas -->
+                <canvas id="slideshow-canvas" width="640" height="360"></canvas>
+                
+                <div class="video-controls-overlay">
+                  <button id="video-play-btn" class="btn btn-icon-only btn-circle-lg">
+                    <i data-lucide="play"></i>
+                  </button>
+                  <div class="video-timeline">
+                    <span class="time-label" id="video-current-time">0:00</span>
+                    <div class="video-progress" id="video-progress-container">
+                      <div class="video-progress-fill" id="video-progress-fill"></div>
+                    </div>
+                    <span class="time-label" id="video-total-time">0:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-section font-style-section">
+                <h3>Video Text Overlays</h3>
+                <div class="form-group">
+                  <label for="video-intro-text">Intro Message (Slide 1)</label>
+                  <input type="text" id="video-intro-text" class="form-input" value="Our Love Story Begins...">
+                </div>
+                <div class="form-group">
+                  <label for="video-outro-text">Outro Message (Last Slide)</label>
+                  <input type="text" id="video-outro-text" class="form-input" value="Join Us On Our Big Day">
+                </div>
+                <button id="save-video-text-btn" class="btn btn-primary btn-full">
+                  <i data-lucide="save"></i>
+                  <span>Sync Video Details</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. GUEST HUB -->
+        <section id="guests-view" class="view-panel">
+          <div class="guest-layout">
+            <div class="guest-sidebar">
+              <div class="card add-guest-card">
+                <h3>Add New Guest</h3>
+                <form id="add-guest-form">
+                  <div class="form-group">
+                    <label for="guest-name">Full Name</label>
+                    <input type="text" id="guest-name" class="form-input" required placeholder="e.g. Grandma Jenkins">
+                  </div>
+                  <div class="form-group">
+                    <label for="guest-email">Email</label>
+                    <input type="email" id="guest-email" class="form-input" required placeholder="e.g. jenkins@email.com">
+                  </div>
+                  <div class="form-group">
+                    <label for="guest-address">Mailing Address</label>
+                    <input type="text" id="guest-address" class="form-input" required placeholder="123 Main St">
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label for="guest-city">City</label>
+                      <input type="text" id="guest-city" class="form-input" required placeholder="Portland">
+                    </div>
+                    <div class="form-group col-3">
+                      <label for="guest-state">State</label>
+                      <input type="text" id="guest-state" class="form-input" required placeholder="OR">
+                    </div>
+                    <div class="form-group col-3">
+                      <label for="guest-zip">ZIP</label>
+                      <input type="text" id="guest-zip" class="form-input" required placeholder="97201">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="guest-plus-ones">Plus Ones Allowed</label>
+                    <input type="number" id="guest-plus-ones" class="form-input" min="0" max="5" value="0">
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-full">
+                    <i data-lucide="plus"></i>
+                    <span>Add to List</span>
+                  </button>
+                </form>
+              </div>
+
+              <!-- CSV Importer Widget -->
+              <div class="card csv-card">
+                <h3>Bulk Import Guest List</h3>
+                <p>Download our spreadsheet template, enter your guest list, and drag &amp; drop to import them instantly.</p>
+                <div class="csv-drop-zone" id="csv-drop-zone">
+                  <i data-lucide="upload-cloud" class="csv-icon"></i>
+                  <span>Drop CSV here or browse</span>
+                  <input type="file" id="csv-file-input" accept=".csv" style="display:none;">
+                </div>
+                <div class="csv-actions">
+                  <button id="download-template-btn" class="btn btn-link btn-sm">
+                    <i data-lucide="download"></i> Download Template CSV
+                  </button>
+                  <button id="load-demo-guests-btn" class="btn btn-secondary btn-sm">
+                    Load Demo Guests
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Guest List Grid / Table -->
+            <div class="guest-table-card card">
+              <div class="table-header">
+                <h3>Guest Database &amp; RSVP Registry</h3>
+                <div class="table-actions">
+                  <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="guest-search" placeholder="Search guests...">
+                  </div>
+                  <button id="clear-guests-btn" class="btn btn-secondary btn-sm text-red">
+                    <i data-lucide="trash-2"></i>
+                    <span>Clear All</span>
+                  </button>
+                </div>
+              </div>
+              <div class="table-container">
+                <table class="guest-table" id="guest-list-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Contact / Email</th>
+                      <th>Mailing Address</th>
+                      <th>Plus Ones</th>
+                      <th>Status</th>
+                      <th>RSVP Response</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="guest-table-body">
+                    <tr>
+                      <td colspan="7" class="empty-table-msg">No guests added yet. Import or add individual guests using the left panel.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CHECKOUT & PRINT VIEW -->
+        <section id="checkout-view" class="view-panel">
+          <div class="checkout-layout">
+            
+            <!-- Order Details -->
+            <div class="checkout-details-panel">
+              <div class="card checkout-summary-card">
+                <h3>Configure Print Package</h3>
+                
+                <div class="form-group">
+                  <label for="paper-select">Paper Quality &amp; Texture</label>
+                  <select id="paper-select" class="form-input">
+                    <option value="pearl-matte" data-price="2.20">Shimmering Pearl Matte (Ultra Premium) - $2.20/card</option>
+                    <option value="linen-texture" data-price="2.50">Classic Textured Linen (Classic Elegance) - $2.50/card</option>
+                    <option value="velvet-cotton" data-price="2.80">Luxurious Velvet Cotton (Heavy Weight) - $2.80/card</option>
+                    <option value="gold-foil" data-price="3.20">Embossed Gold Foil Borders (Showstopper) - $3.20/card</option>
+                  </select>
+                  <span class="field-info">All options include premium white envelopes with custom addressing.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="envelope-style">Envelope Lining Style</label>
+                  <select id="envelope-style" class="form-input">
+                    <option value="plain">Classic Solid White (Included)</option>
+                    <option value="gold-glitter">Brushed Gold Lining (+$0.30/card)</option>
+                    <option value="floral-print">Watercolor Floral Lining (+$0.40/card)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="recipient-option">Addressing Service</label>
+                  <select id="recipient-option" class="form-input">
+                    <option value="ship-guest">Direct Mail: We print envelopes &amp; ship directly to your guests (+$0.80/card)</option>
+                    <option value="ship-couple">Bundle Ship: We ship all cards &amp; envelopes in a bulk bundle to you (Free)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Shipping Info Form -->
+              <div class="card shipping-card">
+                <h3>Billing &amp; Shipping Details</h3>
+                <form id="checkout-form">
+                  <div class="form-group">
+                    <label for="shipping-name">Full Name</label>
+                    <input type="text" id="shipping-name" class="form-input" required value="Sarah Jenkins">
+                  </div>
+                  <div class="form-group">
+                    <label for="shipping-address">Shipping Address</label>
+                    <input type="text" id="shipping-address" class="form-input" required value="456 Maple Terrace">
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label for="shipping-city">City</label>
+                      <input type="text" id="shipping-city" class="form-input" required value="Portland">
+                    </div>
+                    <div class="form-group col-3">
+                      <label for="shipping-state">State</label>
+                      <input type="text" id="shipping-state" class="form-input" required value="OR">
+                    </div>
+                    <div class="form-group col-3">
+                      <label for="shipping-zip">ZIP Code</label>
+                      <input type="text" id="shipping-zip" class="form-input" required value="97205">
+                    </div>
+                  </div>
+                  
+                  <div class="payment-mock-header">
+                    <h4>Mock Credit Card Details</h4>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="card-num">Card Number</label>
+                    <input type="text" id="card-num" class="form-input" placeholder="4111 2222 3333 4444" required value="4111 2222 3333 4444">
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label for="card-expiry">Expiry Date</label>
+                      <input type="text" id="card-expiry" class="form-input" placeholder="MM/YY" required value="12/28">
+                    </div>
+                    <div class="form-group col-6">
+                      <label for="card-cvv">CVV</label>
+                      <input type="text" id="card-cvv" class="form-input" placeholder="123" required value="456">
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-full btn-lg" id="submit-order-btn">
+                    <i data-lucide="credit-card"></i>
+                    <span>Place Print &amp; Mail Order</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Invoice Sidebar -->
+            <div class="checkout-invoice-panel">
+              <div class="card invoice-card">
+                <h3>Order Invoice Summary</h3>
+                <div class="invoice-details">
+                  
+                  <div class="invoice-row">
+                    <span>Base Invitation Card</span>
+                    <span id="invoice-base-type">Pearl Matte</span>
+                  </div>
+                  <div class="invoice-row sub-row">
+                    <span id="invoice-unit-details">0 cards @ $2.20 each</span>
+                    <span id="invoice-base-total">$0.00</span>
+                  </div>
+
+                  <div class="invoice-row">
+                    <span>Envelope Lining Add-on</span>
+                    <span id="invoice-lining-type">Classic Solid White</span>
+                  </div>
+                  <div class="invoice-row sub-row">
+                    <span id="invoice-lining-unit">0 cards @ $0.00 each</span>
+                    <span id="invoice-lining-total">$0.00</span>
+                  </div>
+
+                  <div class="invoice-row">
+                    <span>Direct Mail Addressing</span>
+                    <span id="invoice-address-type">Yes</span>
+                  </div>
+                  <div class="invoice-row sub-row">
+                    <span id="invoice-address-unit">0 envelopes @ $0.80 each</span>
+                    <span id="invoice-address-total">$0.00</span>
+                  </div>
+
+                  <div class="invoice-divider"></div>
+
+                  <div class="invoice-row">
+                    <span>Shipping Fee</span>
+                    <span id="invoice-shipping-cost">FREE</span>
+                  </div>
+
+                  <div class="invoice-row">
+                    <span>Tax (8%)</span>
+                    <span id="invoice-tax-total">$0.00</span>
+                  </div>
+
+                  <div class="invoice-divider"></div>
+
+                  <div class="invoice-row invoice-grand-total">
+                    <span>Total Amount</span>
+                    <span id="invoice-grand-total-val">$0.00</span>
+                  </div>
+                </div>
+
+                <div class="invoice-guarantees">
+                  <div class="guarantee-item">
+                    <i data-lucide="shield-check"></i>
+                    <div>
+                      <h5>100% Love-It Guarantee</h5>
+                      <p>We review every digital design before printing to ensure absolute perfection.</p>
+                    </div>
+                  </div>
+                  <div class="guarantee-item">
+                    <i data-lucide="truck"></i>
+                    <div>
+                      <h5>Direct Envelope Stuffing</h5>
+                      <p>Invitations are individually stuffed, addressed with beautiful calligraphy fonts, and sent directly to guests.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. LIVE GUEST PORTAL (SIMULATION VIEW) -->
+        <section id="portal-view" class="view-panel">
+          <div class="guest-portal-sim-banner">
+            <i data-lucide="smartphone"></i>
+            <span><strong>Guest Experience Simulator:</strong> This is what your guests will see when scanning the invitation QR code!</span>
+          </div>
+
+          <div class="guest-portal-container">
+            <div class="portal-card">
+              <!-- Animated Background Header -->
+              <div class="portal-header-bg">
+                <div class="portal-header-overlay"></div>
+                <div class="portal-header-text">
+                  <span class="portal-subtitle">YOU ARE INVITIED TO THE WEDDING OF</span>
+                  <h2 class="portal-title" id="portal-guest-title-names">Sarah &amp; James</h2>
+                  <span class="portal-date" id="portal-guest-date-loc">Saturday, October 24, 2026</span>
+                </div>
+              </div>
+
+              <div class="portal-body">
+                <!-- Video Section -->
+                <div class="portal-video-section">
+                  <h3>Our Journey So Far</h3>
+                  <p>We compiled some of our favorite memories into a short video for you. Press play below to watch!</p>
+                  
+                  <div class="portal-video-wrapper">
+                    <!-- Standard video player mirroring the generated canvas video -->
+                    <canvas id="portal-slideshow-canvas" width="640" height="360"></canvas>
+                    <div class="portal-video-controls">
+                      <button id="portal-video-play-btn" class="btn btn-icon-only btn-circle-lg bg-gold">
+                        <i data-lucide="play"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Wedding Details Row -->
+                <div class="portal-wedding-details">
+                  <div class="detail-box">
+                    <i data-lucide="calendar"></i>
+                    <h4>When</h4>
+                    <p id="portal-detail-date">Oct 24, 2026</p>
+                    <p id="portal-detail-time">4:00 PM</p>
+                  </div>
+                  <div class="detail-box border-sides">
+                    <i data-lucide="map-pin"></i>
+                    <h4>Where</h4>
+                    <p id="portal-detail-venue">The Grand Conservatory</p>
+                    <p id="portal-detail-location">Portland, OR</p>
+                  </div>
+                  <div class="detail-box">
+                    <i data-lucide="clock"></i>
+                    <h4>Schedule</h4>
+                    <p>4:00 PM - Ceremony</p>
+                    <p>5:00 PM - Cocktails</p>
+                    <p>6:00 PM - Reception</p>
+                  </div>
+                </div>
+
+                <!-- Interactive Map Simulator -->
+                <div class="portal-map-section">
+                  <h3>Location Map</h3>
+                  <div class="map-placeholder">
+                    <div class="map-grid-pattern"></div>
+                    <div class="map-pin-indicator animate-bounce">
+                      <i data-lucide="map-pin"></i>
+                      <div class="pulse-ring"></div>
+                    </div>
+                    <div class="map-label">
+                      <strong id="portal-map-label-name">The Grand Conservatory</strong>
+                      <span id="portal-map-label-loc">Portland, OR</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RSVP Form -->
+                <div class="portal-rsvp-section" id="portal-rsvp-card-area">
+                  <h3>Response Registry</h3>
+                  <p>Please RSVP by September 1, 2026. If you have any dietary restrictions, please note them below.</p>
+                  
+                  <form id="portal-rsvp-form">
+                    <!-- Guest Selector so they can simulate RSVPs for different guests! -->
+                    <div class="form-group">
+                      <label for="portal-guest-select">Confirm Your Name</label>
+                      <select id="portal-guest-select" class="form-input">
+                        <option value="">-- Choose guest from your guest list --</option>
+                      </select>
+                      <span class="field-info text-muted">Select a guest from your current guest list to submit their simulated RSVP!</span>
+                    </div>
+
+                    <div class="form-group">
+                      <label>Will you be attending?</label>
+                      <div class="radio-group-wrap">
+                        <label class="radio-label">
+                          <input type="radio" name="rsvp-attending" value="accepted" checked>
+                          <span class="radio-custom-btn btn-accept">Joyfully Accept</span>
+                        </label>
+                        <label class="radio-label">
+                          <input type="radio" name="rsvp-attending" value="declined">
+                          <span class="radio-custom-btn btn-decline">Regretfully Decline</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="rsvp-conditional-fields">
+                      <div class="form-group">
+                        <label for="portal-plus-ones">Attending with how many plus-ones?</label>
+                        <select id="portal-plus-ones" class="form-input">
+                          <option value="0">0 plus ones</option>
+                          <option value="1">1 plus one</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="portal-dietary">Dietary Restrictions / Notes</label>
+                        <input type="text" id="portal-dietary" class="form-input" placeholder="e.g. Vegetarian, Gluten Free, Nut Allergy">
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="portal-message">Well Wishes for the Couple</label>
+                      <textarea id="portal-message" class="form-input" rows="3" placeholder="Leave a sweet message..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full btn-lg bg-gold-gradient">
+                      <i data-lucide="send"></i>
+                      <span>Submit RSVP</span>
+                    </button>
+                  </form>
+
+                  <div class="rsvp-success-msg hide" id="portal-rsvp-success">
+                    <i data-lucide="party-popper"></i>
+                    <h3>RSVP Received!</h3>
+                    <p>Thank you for submitting your RSVP. Sarah and James have been notified!</p>
+                    <button id="rsvp-reset-btn" class="btn btn-secondary btn-sm">Simulate Another RSVP</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Portal Footer -->
+              <div class="portal-footer">
+                <p>Designed with ❤️ using Everlasting Invitations</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- QUICK PREVIEW MODAL -->
+  <div class="modal-overlay" id="preview-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Quick Card Preview</h3>
+        <button class="modal-close-btn" id="close-modal-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-card-display" id="modal-card-placeholder">
+          <!-- Clone of invitation card here -->
+        </div>
+        <div class="modal-controls">
+          <button id="modal-flip-btn" class="btn btn-secondary">
+            <i data-lucide="refresh-cw"></i>
+            <span>Flip Card</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core JS File -->
+  <script src="app.js"></script>
+</body>
+</html>
